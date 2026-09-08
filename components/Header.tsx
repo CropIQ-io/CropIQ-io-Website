@@ -76,6 +76,12 @@ const Header: React.FC<HeaderProps> = ({ navigate }) => {
                             </a>
                         ))}
                         <a
+                            href="/predict/"
+                            className="border-2 border-brand-green-500 text-brand-green-600 hover:bg-brand-green-500 hover:text-white font-bold text-xs uppercase tracking-widest whitespace-nowrap py-1.5 px-5 rounded-full transition duration-300"
+                        >
+                            PredictionAI
+                        </a>
+                        <a
                             href="/agents/"
                             className="border-2 border-brand-green-500 text-brand-green-600 hover:bg-brand-green-500 hover:text-white font-bold text-xs uppercase tracking-widest whitespace-nowrap py-1.5 px-5 rounded-full transition duration-300"
                         >
@@ -114,6 +120,9 @@ const Header: React.FC<HeaderProps> = ({ navigate }) => {
                                      {link.name}
                                  </a>
                             ))}
+                            <a href="/predict/" className="border-2 border-brand-green-500 text-brand-green-600 font-bold uppercase tracking-widest text-xs py-3 px-4 rounded-full transition duration-300 text-center mt-2">
+                                PredictionAI
+                            </a>
                             <a href="/agents/" className="border-2 border-brand-green-500 text-brand-green-600 font-bold uppercase tracking-widest text-xs py-3 px-4 rounded-full transition duration-300 text-center mt-2">
                                 CropIQ Agents
                             </a>

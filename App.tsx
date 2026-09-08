@@ -6,7 +6,7 @@ import { LeafIcon, MicroscopeIcon, GlobeIcon, UsersIcon, ShieldCheckIcon, CheckC
 import GreenQuestLogo from './components/GreenQuestLogo';
 import StatItem from './components/StatItem';
 import SupplyChainAgents from './components/SupplyChainAgents';
-import { Camera, Sparkles, Truck, Store, ArrowRight, Activity, DollarSign } from 'lucide-react';
+import { Camera, Sparkles, Truck, Store, ArrowRight, Activity, DollarSign, ScanLine, Leaf, Zap, Languages } from 'lucide-react';
 
 const App: React.FC = () => {
     const [page, setPage] = useState('home');
@@ -136,6 +136,111 @@ const App: React.FC = () => {
                                 <StatItem value="50M+" label="Farmers" description="Smallholders in Sub-Saharan Africa" />
                                 <StatItem value="5 Agents" label="Autonomous Supply Loop" description="Verification, pricing, matching, logistics & insight" />
                                 <StatItem value="20,000" label="Projected Scaling Target" description="Growers, buyers and logistics partners" />
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Crop Disease Prediction Section */}
+                    <section id="predictionai" className="py-24 bg-white overflow-hidden">
+                        <div className="container mx-auto px-6">
+                            <div className="text-center mb-16">
+                                <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 bg-brand-green-500/10 rounded-full border border-brand-green-500/20">
+                                    <ScanLine className="w-4 h-4 text-brand-green-600" />
+                                    <span className="text-brand-green-600 font-bold tracking-wider text-xs uppercase">PredictionAI</span>
+                                </div>
+                                <h2 className="text-3xl md:text-5xl font-bold text-brand-charcoal mb-6">Predict crop disease before it costs the harvest.</h2>
+                                <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+                                    One photo of a leaf is all it takes. CropIQ's computer-vision models — trained on real African field data — identify tropical pathogens, pests, and nutrient deficiencies, then return a treatment in the farmer's own language.
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col lg:flex-row items-stretch gap-12 max-w-6xl mx-auto">
+                                {/* Left: how prediction works + what it catches */}
+                                <div className="lg:w-1/2 flex flex-col">
+                                    <div className="space-y-6">
+                                        {[
+                                            { icon: Camera, t: 'Snap a leaf', d: 'The farmer photographs the affected plant on any smartphone — or simply describes symptoms over SMS/USSD.' },
+                                            { icon: ScanLine, t: 'AI predicts', d: 'Convolutional neural networks score the image against thousands of labelled African field samples in seconds.' },
+                                            { icon: Leaf, t: 'Get the fix', d: 'An identified disease, a confidence score, and a localized, organic-first treatment plan come straight back.' },
+                                        ].map((s, i) => (
+                                            <div key={i} className="flex gap-4">
+                                                <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-brand-green-100 text-brand-green-600 flex items-center justify-center">
+                                                    <s.icon className="w-6 h-6" />
+                                                </div>
+                                                <div>
+                                                    <h3 className="font-bold text-brand-charcoal text-lg">{s.t}</h3>
+                                                    <p className="text-gray-600 text-sm leading-relaxed">{s.d}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="mt-8 pt-8 border-t border-gray-100">
+                                        <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">What it catches</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {['Fungal blight', 'Mosaic virus', 'Leaf-eating pests', 'Bacterial wilt', 'Nutrient deficiency', 'Rust & mildew'].map((x) => (
+                                                <span key={x} className="text-sm bg-gray-50 border border-gray-200 text-gray-700 px-3 py-1.5 rounded-full">{x}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Right: mock diagnosis result card */}
+                                <div className="lg:w-1/2">
+                                    <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-100 bg-white h-full">
+                                        <div className="relative h-56 md:h-64 overflow-hidden">
+                                            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=2670&auto=format&fit=crop" alt="Close-up of a crop leaf under analysis" className="w-full h-full object-cover" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/50 to-transparent"></div>
+                                            <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                                                <span className="w-2 h-2 rounded-full bg-brand-green-400 animate-pulse"></span> Analysing sample…
+                                            </div>
+                                        </div>
+                                        <div className="p-6 md:p-7">
+                                            <div className="flex items-center justify-between mb-4">
+                                                <span className="text-xs font-mono uppercase tracking-widest text-gray-400">Diagnosis</span>
+                                                <span className="inline-flex items-center gap-1.5 bg-brand-green-100 text-brand-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                                                    <Zap className="w-3 h-3" /> 94% confidence
+                                                </span>
+                                            </div>
+                                            <h3 className="text-2xl font-bold text-brand-charcoal mb-1">Tomato — Early Blight</h3>
+                                            <p className="text-gray-500 text-sm mb-5">Fungal · <span className="text-orange-600 font-semibold">Moderate severity</span> · caught before visible yield loss</p>
+                                            <div className="bg-brand-green-50 border border-brand-green-100 rounded-2xl p-4 mb-4">
+                                                <div className="flex gap-3">
+                                                    <Leaf className="w-5 h-5 text-brand-green-600 flex-shrink-0 mt-0.5" />
+                                                    <p className="text-sm text-brand-green-800 leading-relaxed"><span className="font-bold">Treatment:</span> Remove affected lower leaves, apply a copper-based or neem spray every 7 days, and improve airflow between plants.</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2 text-xs text-gray-400">
+                                                <Languages className="w-4 h-4" /> Delivered in Yoruba · Hausa · Igbo · English
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Stat tiles */}
+                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto mt-14">
+                                {[
+                                    { n: '95%+', l: 'Pathogen diagnostic accuracy' },
+                                    { n: 'Seconds', l: 'From photo to prediction' },
+                                    { n: '6', l: 'Staple crops covered' },
+                                    { n: 'No app', l: 'Works over SMS & USSD too' },
+                                ].map((s) => (
+                                    <div key={s.l} className="p-5 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                                        <div className="text-2xl lg:text-3xl font-extrabold text-brand-green-600">{s.n}</div>
+                                        <div className="text-xs text-gray-500 font-medium mt-1">{s.l}</div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Supported crops */}
+                            <div className="text-center mt-10">
+                                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Trained on Nigeria's staple crops</p>
+                                <div className="flex flex-wrap justify-center gap-2">
+                                    {['Maize', 'Tomatoes', 'Cassava', 'Yam', 'Peppers', 'Plantain'].map((c) => (
+                                        <span key={c} className="text-sm font-medium bg-white border border-gray-200 text-brand-charcoal px-4 py-1.5 rounded-full shadow-sm">{c}</span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </section>
