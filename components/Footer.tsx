@@ -1,12 +1,14 @@
 import React from 'react';
 import Logo from './Logo';
 import GreenQuestLogo from './GreenQuestLogo';
+import { useI18n } from '../i18n';
 
 interface FooterProps {
     navigate: (page: string) => void;
 }
 
 const Footer: React.FC<FooterProps> = ({ navigate }) => {
+    const { t } = useI18n();
     return (
         <footer className="bg-brand-charcoal text-white">
             <div className="container mx-auto px-6 py-10">
@@ -15,7 +17,7 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
                         <a href="#" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="flex items-center justify-center md:justify-start mb-4">
                             <Logo variant="on-dark" />
                         </a>
-                        <p className="text-gray-300">Smarter Farming for a Sustainable Africa.</p>
+                        <p className="text-gray-300">{t('footer.tagline')}</p>
                     </div>
                     <div className="flex items-center space-x-2">
                         <a href="https://www.linkedin.com/posts/thecropiq_we-are-proud-to-announce-the-launch-of-cropiq-activity-7412457519693856768-GT02" target="_blank" rel="noopener noreferrer" className="p-3 text-gray-300 hover:text-white transition duration-300 bg-white/5 rounded-full hover:bg-white/10" aria-label="LinkedIn">
@@ -33,9 +35,9 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
                     </div>
                 </div>
                  <div className="mt-8 pt-8 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm gap-4">
-                    <p>&copy; {new Date().getFullYear()} CropIQ. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} CropIQ. {t('footer.rights')}</p>
                     <div className="flex items-center gap-3 bg-white/5 py-2 px-4 rounded-2xl border border-white/5">
-                        <span className="text-xs text-gray-400 font-semibold uppercase tracking-widest">Created by</span>
+                        <span className="text-xs text-gray-400 font-semibold uppercase tracking-widest">{t('footer.created')}</span>
                         <div className="scale-90 select-none">
                             <GreenQuestLogo showText={true} variant="on-dark" className="w-8 h-8" />
                         </div>
