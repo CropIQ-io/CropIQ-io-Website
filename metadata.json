@@ -1,6 +1,6 @@
 {
   "name": "CropIQ",
-  "description": "An AI-powered agricultural intelligence platform combining computer vision plant disease detection with autonomous AI agents that streamline Nigeria's produce supply chain from farm to door.",
+  "description": "An autonomous agricultural supply chain network powered by 5 cooperating AI agents that handle produce verification, dynamic market pricing, buyer matching, and freight dispatch across Nigeria, featuring integrated computer vision plant disease detection.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

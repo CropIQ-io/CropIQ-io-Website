@@ -108,13 +108,13 @@ const GreenQuestLogo: React.FC<GreenQuestLogoProps> = ({
                 <div className="text-center font-sans">
                     <h4 
                         className="text-[14px] md:text-[15px] font-black tracking-[0.16em] uppercase select-none"
-                        style={{ color: textColorTeal, fontFamily: '"Inter", sans-serif' }}
+                        style={{ color: textColorTeal, fontFamily: '"Plus Jakarta Sans", sans-serif' }}
                     >
                         GreenQuest
                     </h4>
                     <p 
                         className="text-[9px] md:text-[10px] font-extrabold tracking-[0.27em] uppercase mt-[4px] select-none"
-                        style={{ color: textColorGreen, fontFamily: '"Inter", sans-serif' }}
+                        style={{ color: textColorGreen, fontFamily: '"Plus Jakarta Sans", sans-serif' }}
                     >
                         Innovations
                     </p>

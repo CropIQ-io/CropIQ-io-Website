@@ -7,9 +7,9 @@ interface LogoProps {
 }
 
 const Logo: React.FC<LogoProps> = ({ className = '', variant = 'default', size = 'md' }) => {
-    const textColor = variant === 'on-dark' ? 'text-white' : 'text-[#263B46]';
+    const textColor = variant === 'on-dark' ? 'text-white' : 'text-[#13231C]';
     const leafColor = '#44D368';
-    const veinColor = variant === 'on-dark' ? '#081810' : '#ffffff';
+    const veinColor = variant === 'on-dark' ? '#0E2017' : '#ffffff';
 
     const sizeClasses = {
         sm: 'text-xl',
@@ -19,7 +19,7 @@ const Logo: React.FC<LogoProps> = ({ className = '', variant = 'default', size =
     };
 
     return (
-        <div className={`font-bold tracking-tight inline-flex items-center select-none font-sans ${sizeClasses[size]} ${textColor} ${className}`}>
+        <div className={`font-bold tracking-tight inline-flex items-center select-none font-display ${sizeClasses[size]} ${textColor} ${className}`}>
             <span className="inline-flex items-baseline">
                 <span className="tracking-tight font-semibold">cr</span>
                 <span className="relative inline-flex items-baseline justify-center">
