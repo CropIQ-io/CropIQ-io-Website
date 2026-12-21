@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useI18n } from '../i18n';
 import { 
   Sparkles, 
   TrendingUp, 
@@ -126,7 +125,6 @@ const FIVE_AGENTS = [
 ];
 
 const SupplyChainAgents: React.FC = () => {
-  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<'console' | 'dashboard' | 'portals'>('console');
   const [events, setEvents] = useState<AgentEvent[]>(INITIAL_EVENTS);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -213,33 +211,33 @@ const SupplyChainAgents: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-gray-200 font-bold text-xs uppercase tracking-widest mb-6">
             <Cpu className="w-4 h-4 text-brand-green-400" />
-            <span>{t('agents.badge')}</span>
+            <span>Autonomous Agricultural Supply Chain</span>
           </div>
 
           <h2 className="text-3xl md:text-6xl font-black tracking-tight mb-6 leading-tight text-white">
-            {t('agents.h2a')} <br className="hidden sm:inline" />
+            Farm-to-door, <br className="hidden sm:inline" />
             <span className="text-brand-green-500">
-              {t('agents.h2b')}
+              every step logged.
             </span>
           </h2>
 
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-normal">
-            {t('agents.sub')}
+            Nigeria's produce supply chain — validated, priced, matched, and delivered by <strong className="text-white">five cooperating AI agents</strong> working in real time.
           </p>
 
           {/* Key Metrics Row from Screenshot 1 */}
           <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-10 p-2 bg-white/5 rounded-3xl border border-white/10">
             <div className="py-4 px-3 text-center border-r border-white/10">
               <div className="text-2xl sm:text-4xl font-black text-brand-green-400">&lt; 2 hrs</div>
-              <div className="text-xs text-gray-300 font-medium mt-1">{t('agents.ml1')}</div>
+              <div className="text-xs text-gray-300 font-medium mt-1">harvest → match</div>
             </div>
             <div className="py-4 px-3 text-center border-r border-white/10">
               <div className="text-2xl sm:text-4xl font-black text-brand-green-400">98%+</div>
-              <div className="text-xs text-gray-300 font-medium mt-1">{t('agents.ml2')}</div>
+              <div className="text-xs text-gray-300 font-medium mt-1">audit trail</div>
             </div>
             <div className="py-4 px-3 text-center">
               <div className="text-2xl sm:text-4xl font-black text-brand-green-400">&lt; 5%</div>
-              <div className="text-xs text-gray-300 font-medium mt-1">{t('agents.ml3')}</div>
+              <div className="text-xs text-gray-300 font-medium mt-1">spoil rate</div>
             </div>
           </div>
         </div>
@@ -250,10 +248,10 @@ const SupplyChainAgents: React.FC = () => {
           {/* Left Column: 5 Cooperating Agents Breakdown */}
           <div className="lg:col-span-6 space-y-4">
             <div className="mb-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-green-400">{t('agents.arch.eyebrow')}</span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white mt-1">{t('agents.arch.h3')}</h3>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-green-400">The 5 Agent Architecture</span>
+              <h3 className="text-2xl md:text-3xl font-extrabold text-white mt-1">Cooperating Agent Network</h3>
               <p className="text-sm text-gray-300 mt-2">
-                {t('agents.arch.p')}
+                Instead of disjointed manual brokers, 5 specialized AI agents exchange append-only state updates to move crops from harvest to urban buyer with zero friction.
               </p>
             </div>
 
@@ -271,12 +269,12 @@ const SupplyChainAgents: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-gray-400">0{idx + 1}.</span>
-                        <h4 className="font-bold text-white text-base">{t(`agents.a${idx + 1}.name`)}</h4>
+                        <h4 className="font-bold text-white text-base">{agent.name}</h4>
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${agent.bgColor} ${agent.color} ml-auto hidden sm:inline-block`}>
                           {agent.role}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-300 mt-1 leading-relaxed">{t(`agents.a${idx + 1}.desc`)}</p>
+                      <p className="text-xs text-gray-300 mt-1 leading-relaxed">{agent.desc}</p>
                     </div>
                   </div>
                 );
@@ -290,9 +288,9 @@ const SupplyChainAgents: React.FC = () => {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-green-500 hover:bg-brand-green-600 disabled:opacity-50 text-white font-bold py-3.5 px-6 rounded-2xl transition duration-200 shadow-md active:scale-95 cursor-pointer"
               >
                 <RefreshCw className={`w-4 h-4 ${isSimulating ? 'animate-spin' : ''}`} />
-                <span>{isSimulating ? t('agents.btn.busy') : t('agents.btn')}</span>
+                <span>{isSimulating ? 'Agents Cooperating...' : 'Trigger Harvest Simulation'}</span>
               </button>
-              <span className="text-xs text-gray-400">{t('agents.btn.help')}</span>
+              <span className="text-xs text-gray-400">Click to run all 5 agents through a real Nigerian supply corridor</span>
             </div>
           </div>
 
